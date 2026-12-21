@@ -1,0 +1,23 @@
+{
+  "name": "cmlfflr/headache",
+  "description": "Development-only quality tools for the Nextcloud headache diary app",
+  "type": "nextcloud-app",
+  "license": "AGPL-3.0-or-later",
+  "require": {
+    "php": ">=8.1"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1",
+    "nextcloud/ocp": "^35.0"
+  },
+  "scripts": {
+    "analyse": "phpstan analyse -c phpstan.neon.dist --no-progress",
+    "lint:php": "find lib appinfo templates -name '*.php' -print0 | xargs -0 -n1 php -l"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "OCA\\Headache\\": "lib/",
+      "OCP\\": "vendor/nextcloud/ocp/OCP/"
+    }
+  }
+}

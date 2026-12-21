@@ -1,0 +1,53 @@
+<?php
+/**
+ * SPDX-FileCopyrightText: 2026 Stephan Löffler
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+return [
+    'routes' => [
+        ['name' => 'page#index', 'url' => '/', 'verb' => 'GET'],
+        ['name' => 'page#sessionCheck', 'url' => '/api/session-check', 'verb' => 'GET'],
+        ['name' => 'api#load', 'url' => '/api/load', 'verb' => 'GET'],
+        ['name' => 'api#bootstrap', 'url' => '/api/bootstrap/{date}', 'verb' => 'GET'],
+        ['name' => 'api#loadDay', 'url' => '/api/day/{date}', 'verb' => 'GET'],
+        ['name' => 'api#loadMonth', 'url' => '/api/month/{month}', 'verb' => 'GET'],
+        ['name' => 'api#loadAttackPage', 'url' => '/api/attacks/page/{offset}', 'verb' => 'GET'],
+        ['name' => 'api#loadAttacks', 'url' => '/api/attacks/{month}/{offset}', 'verb' => 'GET'],
+        ['name' => 'preferences#preferences', 'url' => '/api/preferences', 'verb' => 'GET'],
+        ['name' => 'preferences#savePreferences', 'url' => '/api/preferences', 'verb' => 'POST'],
+        ['name' => 'emotion#emotionEntries', 'url' => '/api/emotions', 'verb' => 'GET'],
+        ['name' => 'emotion#emotionStats', 'url' => '/api/emotions/stats', 'verb' => 'GET'],
+        ['name' => 'emotion#emotionCreate', 'url' => '/api/emotions', 'verb' => 'POST'],
+        ['name' => 'emotion#emotionEdit', 'url' => '/api/emotions/edit', 'verb' => 'POST'],
+        ['name' => 'emotion#emotionDelete', 'url' => '/api/emotions/delete', 'verb' => 'POST'],
+        ['name' => 'emotion#emotionRestore', 'url' => '/api/emotions/restore', 'verb' => 'POST'],
+        ['name' => 'api#save', 'url' => '/api/save', 'verb' => 'POST'],
+        ['name' => 'api#saveEntry', 'url' => '/api/save-entry', 'verb' => 'POST'],
+        ['name' => 'garmin#garminStatus', 'url' => '/api/garmin/status', 'verb' => 'GET'],
+        ['name' => 'garmin#garminConfig', 'url' => '/api/garmin/config', 'verb' => 'POST'],
+        ['name' => 'garmin#garminImport', 'url' => '/api/garmin/import', 'verb' => 'POST'],
+        ['name' => 'garmin#garminImportRange', 'url' => '/api/garmin/import-range', 'verb' => 'POST'],
+        ['name' => 'calendar#calendarSyncStatus', 'url' => '/api/calendar-sync/status', 'verb' => 'GET'],
+        ['name' => 'calendar#calendarSyncConfig', 'url' => '/api/calendar-sync/config', 'verb' => 'POST'],
+        ['name' => 'calendar#calendarSyncRun', 'url' => '/api/calendar-sync/run', 'verb' => 'POST'],
+        ['name' => 'calendar#calendar', 'url' => '/api/calendar', 'verb' => 'GET'],
+        ['name' => 'export#csv', 'url' => '/api/csv/{f}', 'verb' => 'GET'],
+    ],
+    'ocs' => [
+        ['name' => 'ocsRead#load', 'url' => '/api/v1/load', 'verb' => 'GET'],
+        ['name' => 'ocsRead#bootstrap', 'url' => '/api/v1/bootstrap/{date}', 'verb' => 'GET'],
+        ['name' => 'ocsRead#loadDay', 'url' => '/api/v1/day/{date}', 'verb' => 'GET'],
+        ['name' => 'ocsRead#loadMonth', 'url' => '/api/v1/month/{month}', 'verb' => 'GET'],
+        ['name' => 'ocsRead#loadAttackPage', 'url' => '/api/v1/attacks/page/{offset}', 'verb' => 'GET'],
+        ['name' => 'ocsRead#loadAttacks', 'url' => '/api/v1/attacks/{month}/{offset}', 'verb' => 'GET'],
+        ['name' => 'ocsRead#preferences', 'url' => '/api/v1/preferences', 'verb' => 'GET'],
+        ['name' => 'ocsRead#emotionEntries', 'url' => '/api/v1/emotions', 'verb' => 'GET'],
+        ['name' => 'ocsRead#emotionStats', 'url' => '/api/v1/emotions/stats', 'verb' => 'GET'],
+        ['name' => 'ocsWrite#save', 'url' => '/api/v1/save', 'verb' => 'POST'],
+        ['name' => 'ocsWrite#saveEntry', 'url' => '/api/v1/save-entry', 'verb' => 'POST'],
+        ['name' => 'ocsWrite#savePreferences', 'url' => '/api/v1/preferences', 'verb' => 'POST'],
+        ['name' => 'ocsWrite#emotionCreate', 'url' => '/api/v1/emotions', 'verb' => 'POST'],
+        ['name' => 'ocsWrite#emotionDelete', 'url' => '/api/v1/emotions/delete', 'verb' => 'POST'],
+        ['name' => 'ocsWrite#emotionRestore', 'url' => '/api/v1/emotions/restore', 'verb' => 'POST'],
+    ],
+];

@@ -1,0 +1,199 @@
+/**
+ * SPDX-FileCopyrightText: 2026 Stephan Löffler
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/* Standalone emotion diary inside the optional Nextcloud tab. */
+#app-content.kst-app #em-entry-title { scroll-margin-block-start:calc(var(--header-height, 50px) + 60px); }
+#app-content.kst-app .kst-emotion-saved { margin:0; font-weight:600; }
+#app-content.kst-app .kst-emotion-saved:not(:empty) { margin-block-end:10px; }
+#app-content.kst-app #em-edit-time[hidden] { display:none!important; }
+#app-content.kst-app #em-report-status:empty,
+#app-content.kst-app #em-status:empty { margin:0; }
+#app-content.kst-app .kst-emotion-actions-cell .kst-emotion-icon { box-sizing:border-box; inline-size:44px; min-inline-size:44px; block-size:44px; padding:0; display:inline-grid; place-items:center; }
+#app-content.kst-app .kst-emotion-icon span { font-size:1.15em; line-height:1; }
+#app-content.kst-app .kst-emotion-locked { display:block; margin-block-start:5px; }
+#app-content.kst-app .kst-emotion-view { width:min(32rem, calc(100% - 28px)); max-height:80vh; overflow:auto; color:var(--tx); margin:auto; }
+#app-content.kst-app .kst-emotion-view:not([open]) { display:none!important; }
+#app-content.kst-app .kst-emotion-view::backdrop { background:#0007; }
+#app-content.kst-app .kst-emotion-view dt { font-weight:600; }
+#app-content.kst-app .kst-emotion-view dd { margin:2px 0 10px; white-space:pre-wrap; overflow-wrap:anywhere; }
+#app-content.kst-app .kst-emotion-save #em-status { margin:0; }
+#app-content.kst-app .kst-emotion-save #em-status:empty { display:none; }
+#app-content.kst-app .kst-emotion-row-actions { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+#app-content.kst-app .kst-emotion-row-actions > button { margin:0; }
+#app-content.kst-app .kst-emotion-actions-cell:has(.kst-emotion-icon) .kst-emotion-row-actions { flex-wrap:nowrap; }
+#app-content.kst-app .kst-emotion-app.kst-emotion-report { margin-block-start:16px; }
+#app-content.kst-app .kst-emotion-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#app-content.kst-app .kst-emotion-fields textarea { min-height:65px; }
+#app-content.kst-app .kst-emotion-toggle { display:flex; align-items:center; justify-content:flex-end; gap:6px; margin:12px 0 10px; font-size:.78rem; color:var(--mu); text-align:right; }
+#app-content.kst-app .kst-emotion-toggle input { width:14px; height:14px; flex:0 0 14px; margin:0; }
+#app-content.kst-app .kst-emotion-categories { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+#app-content.kst-app .kst-emotion-category {
+  position:relative; background:color-mix(in srgb,var(--em-c) 6%,var(--card));color:var(--tx);
+  border:1px solid color-mix(in srgb,var(--em-c) 48%,var(--bd));border-radius:9px;
+  padding:9px 7px;min-height:40px;cursor:pointer;font:600 .82rem inherit;
+  transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+}
+#app-content.kst-app .kst-emotion-category:hover {background:color-mix(in srgb,var(--em-c) 15%,var(--card));border-color:var(--em-c);transform:translateY(-1px);box-shadow:0 2px 8px color-mix(in srgb,var(--em-c) 20%,transparent);}
+#app-content.kst-app .kst-emotion-category.on { background:color-mix(in srgb,var(--em-c) 22%,var(--card));border-color:var(--em-c);box-shadow:inset 0 -2px 0 var(--em-c); }
+#app-content.kst-app .kst-emotion-badge { display:inline-block;margin-left:5px;background:var(--card);color:var(--tx);border-radius:12px;padding:1px 6px;font-size:.75em; }
+#app-content.kst-app .kst-emotion-badge[hidden],#app-content.kst-app .kst-emotion-group[hidden] { display:none!important; }
+#app-content.kst-app .kst-emotion-group { margin:12px 0;padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:12px; }
+#app-content.kst-app .kst-emotion-group h3 { font-size:.96rem;margin:0 0 8px; }
+#app-content.kst-app .kst-emotion-hint { display:none;color:var(--mu);font-size:.85rem;margin:0 0 8px; }
+#app-content.kst-app .kst-emotion-show-hints .kst-emotion-hint { display:block; }
+#app-content.kst-app .kst-emotion-chips { display:flex;flex-wrap:wrap;gap:7px; }
+#app-content.kst-app .kst-emotion-chip { background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:18px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.82rem;transition:background .15s ease,border-color .15s ease,box-shadow .15s ease; }
+#app-content.kst-app .kst-emotion-chip:hover {background:color-mix(in srgb,var(--em-c) 9%,var(--card));border-color:var(--em-c);}
+#app-content.kst-app .kst-emotion-chip.on { color:var(--tx);border:1.5px solid var(--em-c);background:color-mix(in srgb,var(--em-c) 23%,var(--card));font-weight:700;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--em-c) 55%,transparent); }
+#app-content.kst-app .kst-emotion-chip.on::before {content:'✓ ';color:var(--em-c);font-weight:900;}
+#app-content.kst-app .kst-emotion-tooltip {position:fixed;z-index:1200;max-width:min(340px,90vw);background:#26323b;color:#fff;border-radius:8px;padding:8px 11px;font-size:.77rem;line-height:1.4;pointer-events:none;box-shadow:0 4px 18px #0004;}
+#app-content.kst-app .kst-emotion-tooltip[hidden] {display:none!important;}
+body > .kst-emotion-tooltip {position:fixed;z-index:1200;max-width:min(340px,90vw);background:#26323b;color:#fff;border-radius:8px;padding:8px 11px;font:12px/1.4 system-ui,sans-serif;pointer-events:none;box-shadow:0 4px 18px #0004;}
+body > .kst-emotion-tooltip[hidden] {display:none!important;}
+@media(prefers-reduced-motion:reduce){#app-content.kst-app .kst-emotion-category,#app-content.kst-app .kst-emotion-chip{transition:none!important;transform:none!important;}}
+#app-content.kst-app .kst-emotion-selection { border:1px solid var(--bd);border-radius:12px;padding:14px;margin:14px 0; }
+#app-content.kst-app .kst-emotion-intensity { display:grid;grid-template-columns:minmax(100px,1fr) minmax(120px,2fr) 62px;align-items:center;gap:10px;margin:12px 0; }
+#app-content.kst-app .kst-emotion-intensity strong { color:var(--tx);font-size:.9rem; }
+#app-content.kst-app .kst-emotion-intensity input[type=range] { accent-color:var(--em-c); }
+#app-content.kst-app .kst-emotion-actions { display:flex;gap:10px;flex-wrap:wrap; }
+#app-content.kst-app .kst-emotion-filter { display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px;padding:10px 0;border-top:1px solid var(--bd); }
+#app-content.kst-app .kst-emotion-filter label {margin:0;}
+#app-content.kst-app .kst-emotion-pdf-range {display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:8px 0 12px;}
+#app-content.kst-app .kst-emotion-pdf-dates {display:grid;grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);align-items:center;gap:8px;width:100%;max-width:500px;min-width:0;}
+#app-content.kst-app .kst-emotion-pdf-dates input[type=date] {box-sizing:border-box;width:100%;min-width:0;max-width:200px;}
+#app-content.kst-app .kst-emotion-print-heading {display:none;}
+#app-content.kst-app .kst-emotion-filter select {width:auto;min-width:160px;}
+#app-content.kst-app .kst-emotion-filter #em-performance {font-size:.78rem;}
+#app-content.kst-app .kst-emotion-detail { margin-top:14px;border:1px solid var(--bd);padding:12px 15px;border-radius:10px; }
+#app-content.kst-app .kst-emotion-detail summary { cursor:pointer;font-weight:700; }
+#app-content.kst-app .kst-emotion-entry { border-top:1px solid var(--bd);padding:10px 0; }
+#app-content.kst-app .kst-emotion-entry p { font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0; }
+#app-content.kst-app .kst-emotion-entry-head { display:flex;justify-content:space-between;align-items:center;gap:10px; }
+#app-content.kst-app .kst-emotion-stat { display:grid;grid-template-columns:150px minmax(100px,1fr) 115px;align-items:center;gap:8px;font-size:.85rem;margin:7px 0; }
+#app-content.kst-app .kst-emotion-track { background:var(--bd);height:9px;border-radius:6px;overflow:hidden; }
+#app-content.kst-app .kst-emotion-track i { display:block;height:100%; }
+#app-content.kst-app #em-stats h3 { margin:16px 0 8px; }
+#app-content.kst-app .kst-emotion-table-scroll {width:100%;max-width:100%;overflow-x:visible;}
+#app-content.kst-app .kst-emotion-table {width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:.82rem;}
+#app-content.kst-app .kst-emotion-table th,
+#app-content.kst-app .kst-emotion-table td {padding:9px 8px;border:1px solid var(--color-border, #b7b7b7);text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;}
+#app-content.kst-app .kst-emotion-table th {background:var(--color-background-dark, #ececec);font-weight:650;}
+#app-content.kst-app .kst-emotion-table th:nth-child(1) {width:100px;}
+#app-content.kst-app .kst-emotion-table th:nth-child(6) {width:145px;}
+#app-content.kst-app .kst-emotion-table th:nth-child(7) {width:110px;}
+#app-content.kst-app .kst-emotion-saved-list {
+  list-style:none;
+  min-inline-size:0;
+  margin:0;
+  padding:0;
+}
+#app-content.kst-app .kst-emotion-saved-row {
+  display:grid;
+  grid-template-columns:minmax(0, 5fr) minmax(0, 3fr) minmax(4ch, 4fr);
+  grid-template-areas:"name track value";
+  align-items:center;
+  gap:4px;
+  padding-block:4px;
+  color:inherit;
+  font-size:.78rem;
+  line-height:1.35;
+}
+#app-content.kst-app .kst-emotion-saved-row + .kst-emotion-saved-row {border-block-start:1px solid var(--bd);}
+#app-content.kst-app .kst-emotion-saved-name {grid-area:name;overflow-wrap:anywhere;}
+#app-content.kst-app .kst-emotion-saved-track {
+  grid-area:track;
+  block-size:3px;
+  border-radius:3px;
+  background:var(--bd);
+  overflow:hidden;
+}
+#app-content.kst-app .kst-emotion-saved-fill {
+  display:block;
+  block-size:100%;
+  border-radius:inherit;
+  background:var(--em-c);
+}
+#app-content.kst-app .kst-emotion-saved-value {
+  grid-area:value;
+  text-align:end;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:900px){
+ #app-content.kst-app .kst-emotion-table,
+ #app-content.kst-app .kst-emotion-table tbody,
+ #app-content.kst-app .kst-emotion-table tr,
+ #app-content.kst-app .kst-emotion-table td {display:block;width:100%;}
+ #app-content.kst-app .kst-emotion-table thead {display:none;}
+ #app-content.kst-app .kst-emotion-table tr {border:1px solid var(--bd);border-radius:10px;margin:0 0 12px;overflow:hidden;}
+ #app-content.kst-app .kst-emotion-table td {display:grid;grid-template-columns:minmax(95px,24%) minmax(0,1fr);gap:8px;border:0;border-bottom:1px solid var(--bd);padding:8px;}
+ #app-content.kst-app .kst-emotion-table td:last-child {border-bottom:0;}
+ #app-content.kst-app .kst-emotion-table td::before {content:attr(data-label);font-weight:650;color:var(--mu);}
+ #app-content.kst-app .kst-emotion-table td.kst-emotion-actions-cell {width:100%;}
+}
+@media(max-width:620px){
+ #app-content.kst-app .kst-emotion-saved-row {
+   grid-template-columns:minmax(0, 1fr) max-content;
+   grid-template-areas:"name value" "track track";
+ }
+ #app-content.kst-app .kst-emotion-fields {grid-template-columns:1fr;}
+ #app-content.kst-app .kst-emotion-categories {grid-template-columns:repeat(2,minmax(0,1fr));}
+ #app-content.kst-app .kst-emotion-intensity {grid-template-columns:90px minmax(0,1fr) 55px;}
+ #app-content.kst-app .kst-emotion-stat {grid-template-columns:100px minmax(0,1fr) 85px;}
+ #app-content.kst-app .kst-emotion-pdf-dates {grid-template-columns:max-content minmax(0,1fr);}
+}
+@media print {
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table {display:table!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table thead {display:table-header-group!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table tbody {display:table-row-group!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table tr {display:table-row!important;border:0!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table td {display:table-cell!important;width:auto!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table td::before {content:none!important;}
+ #app-content.kst-app .kst-emotion-saved-row {
+   grid-template-columns:minmax(0, 1fr) max-content;
+   grid-template-areas:"name value";
+   font-size:inherit;
+ }
+ #app-content.kst-app .kst-emotion-saved-track {display:none;}
+}
+@media print {
+ @page {size:A4 landscape;margin:11mm;}
+ #app-content.kst-app.kst-print-emotion #t-s,
+ #app-content.kst-app.kst-print-emotion #t-h,
+ #app-content.kst-app.kst-print-emotion #t-a,
+ #app-content.kst-app.kst-print-emotion #t-e { display:none!important; }
+ #app-content.kst-app.kst-print-emotion #t-m {display:block!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-entry,
+ #app-content.kst-app.kst-print-emotion #em-report-title,
+ #app-content.kst-app.kst-print-emotion #em-report-status,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-fields,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-categories,
+ #app-content.kst-app.kst-print-emotion #em-groups,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-selection,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-actions,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-toggle,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-filter,
+ #app-content.kst-app.kst-print-emotion #em-more {display:none!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-app {max-width:none!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-detail {display:block;border:0;padding:0;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-detail > * {display:block!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table-scroll {overflow:visible!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table {min-width:0!important;width:100%!important;font-size:8pt!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-print-heading {display:block;font-size:10pt;font-weight:600;margin:4mm 0;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-pdf-range {display:none!important;}
+ /* Custom ranges filter the table; the on-screen frequency summary uses a different period. */
+ #app-content.kst-app.kst-print-emotion.kst-print-custom-range #em-stats-detail {display:none!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table th,
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table td {padding:4px 5px!important;border:1px solid #888!important;color:#111!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table th {background:#e4e4e4!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table thead {display:table-header-group;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table tr {break-inside:avoid;page-break-inside:avoid;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-actions-cell {display:none!important;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table th:nth-child(1) {width:18mm;}
+ #app-content.kst-app.kst-print-emotion .kst-emotion-table th:nth-child(6) {width:37mm;}
+}
+
+
+#app-content.kst-app :is(#em-form,#em-new)[hidden] { display:none!important; }

@@ -1,0 +1,17 @@
+version = 1
+
+# Dateien ohne Kommentarkopf (Dokumentation, Grafiken, Metadaten).
+# Quellcode trägt die SPDX-Kennungen direkt im Dateikopf.
+[[annotations]]
+path = [
+  "LICENSE",
+  "REUSE.toml",
+  "composer.json",
+  ".gitignore",
+  "**/*.md",
+  "img/**",
+  "appinfo/info.xml",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Stephan Löffler"
+SPDX-License-Identifier = "AGPL-3.0-or-later"

@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Stephan Löffler
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name: Headache
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh scripts/qa-php.sh
+      - run: |
+          for f in js/*.js; do node --check "$f"; done
+          for f in tests/*.js tests/*.cjs; do node "$f"; done

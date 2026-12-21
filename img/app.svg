@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Headache – Gehirn mit Blitz</title>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#5167d9"/>
+  <path d="M31 14c-4-5-12-5-15 1-6-1-10 5-9 11-5 4-4 12 1 15-1 7 5 12 11 11 3 6 11 7 15 2V16c0-1-1-2-3-2Z" fill="#f4f4ff" stroke="#e5e9ff" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M33 14c4-5 12-5 15 1 6-1 10 5 9 11 5 4 4 12-1 15 1 7-5 12-11 11-3 6-11 7-15 2V16c0-1 1-2 3-2Z" fill="#f4f4ff" stroke="#e5e9ff" stroke-width="1.5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#7785be" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15c-3 4-1 9 4 10m-13 2c5-3 9-1 10 3m-11 10c5-3 9-1 11 3m0 9c-2-5 0-9 5-10m2-26c-3 3-3 7-1 10M15 35c3-4 7-4 10-1"/>
+    <path d="M46 15c3 4 1 9-4 10m13 2c-5-3-9-1-10 3m11 10c-5-3-9-1-11 3m0 9c2-5 0-9-5-10m-2-26c3 3 3 7 1 10m10 9c-3-4-7-4-10-1"/>
+  </g>
+  <path d="M36 19 26 35h8l-4 13 12-20h-9l3-9Z" fill="#ffd34d" stroke="#344080" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

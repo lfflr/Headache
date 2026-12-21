@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Stephan Löffler
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Initial static-analysis configuration. Nextcloud OCP stubs / server source
+# must be made available when running this against the full application.
+parameters:
+    level: 0
+    bootstrapFiles:
+        - vendor/autoload.php
+    paths:
+        - lib/Service
+        - lib/AppInfo
+    tmpDir: /tmp/headache-phpstan
+
+    # Existing legacy Nextcloud server facade in the CalDAV adapter.
+    # Keep runtime behavior unchanged in phase 1; migrate to public OCP later.
+    ignoreErrors:
+        -
+            message: '#Access to static property \$server on an unknown class OC\.#'
+            path: lib/Service/CalendarBackendAdapter.php
+            count: 1

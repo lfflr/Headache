@@ -1,0 +1,17 @@
+# Local configuration, credentials and private exports
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.pdf
+*.zip
+*.log
+/backups/
+/work/
+/output/
+/node_modules/
+/test-results/
+/playwright-report/
+.DS_Store
