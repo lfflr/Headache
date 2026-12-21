@@ -87,4 +87,4 @@ if (!str_contains($controller, "addHeader('Cache-Control', 'no-store')")) {
 if (!str_contains($controller, 'new DataResponse($result->getData(), $result->getStatus())')) {
     throw new RuntimeException('Legacy HTTP status propagation missing');
 }
-echo 'OcsWriteFacadeContractTest: 8 ordered CSRF/policy/delegations, no persistence duplication and no-store passed'.PHP_EOL;
+echo 'OcsWriteFacadeContractTest: 6 ordered CSRF/policy/delegations, no persistence duplication and no-store passed'.PHP_EOL;

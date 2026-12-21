@@ -1,0 +1,19 @@
+# Headache · Übergabe vom 21.12.2026
+
+Der private Zweig main in lfflr/Headache beginnt mit 894e558. Eigene Historie ohne alte Entwicklungsunterlagen. Kein Release, keine Installation, keine Änderungen am Ursprungsprojekt. Der separate Entwicklungszweig zur Wiederaufnahme von Attacken ist nicht enthalten.
+
+## Technische Prüfung
+
+[Erster erfolgreicher Lauf](https://github.com/lfflr/Headache/actions/runs/50727528352) mit PHP-Syntaxprüfung, 39 PHP-Tests, 31 JavaScript-Syntaxprüfungen und 58 JavaScript-Tests. Lokal mit Node sämtliche Dateien unter js per --check und alle .js- und .cjs-Tests einzeln ausführen. Für PHP mit mbstring genügt sh scripts/qa-php.sh.
+
+Vor dem ersten Release die App headache auf einer isolierten Nextcloud frisch installieren. Mit zwei Testkonten Speicherung, Kontowechsel, Export, Wiederherstellung, Kalenderabgleich und Benutzerlöschung prüfen. Tabellen mit Präfix hda_ sowie Kalenderobjekte mit headache-sync- und headache-attack- müssen vom Ursprungsprojekt getrennt bleiben. Im Browser die fünf Bereiche einschließlich optionalem Emotionstagebuch und die mobile Ansicht abnehmen. Die früheren Integrationsabläufe waren an das Ursprungsprojekt gebunden und wurden nicht übernommen.
+
+## Rechtliche Vorprüfung für Deutschland und EU
+
+Quellcode veröffentlichen, App vertreiben und eine Instanz für Dritte betreiben sind getrennte Entscheidungen. Die folgenden Punkte sind eine technische Vorprüfung ohne verbindliche Rechtsberatung.
+
+- **Lizenz und Herkunft.** [AGPL §§ 4, 5 und 13](../LICENSE) beibehalten, Änderungen datieren und Urheberhinweise erhalten. Die vorhandenen SPDX-Angaben und REUSE.toml ordnen auch die SVGs dem Projekt zu. Rechtekette für Beiträge, Grafiken und übernommene medizinische Texte vor Freigabe bestätigen. Der Quellcode-Link in den Einstellungen verweist auf das Repository. Für eine Installation den exakt zugehörigen Stand allen Nutzern zugänglich machen. Ein privates Repository ohne Leserechte genügt dafür nicht.
+- **Medizinische Zweckbestimmung.** js/medication-analysis.js wertet individuelle Einnahmetage aus und zeigt ab Schwellenwerten Hinweise. js/main.js bezeichnet den Bereich als MÜK-Prävention. Vor einer Vermarktung oder Bereitstellung als Präventionshilfe die tatsächliche Funktion, Texte und Zweckbestimmung nach [MDR Art. 2 und gegebenenfalls Anhang VIII Regel 11](https://eur-lex.europa.eu/eli/reg/2017/745/oj/deu) prüfen. Eine reine Tagebuchfunktion und medizinische Entscheidungsunterstützung sind getrennt zu beurteilen. Ein Disclaimer allein entscheidet die Einordnung nicht.
+- **Garmin.** lib/Service/GarminClient.php verwendet die [Personal API](https://support.garmin.com/en-US/?faq=HfTwLfw1Gn2A7WS1GdAMH8). Garmin beschreibt sie für eigene Daten und schließt kommerzielle Mehrnutzeranwendungen vom vorgesehenen Einsatz aus. Für einen Dienst für Dritte die konkreten Vertragsbedingungen und das [Developer Program](https://developer.garmin.com/gc-developer-program/enterprise/program-faq/) prüfen. Daraus folgt kein pauschales Veröffentlichungsverbot für den Quellcode.
+- **Datenschutz.** Bei Betrieb für Dritte Verantwortlichkeit, Rechtsgrundlage und Ausnahme für Gesundheitsdaten, Informationspflichten, Datenflüsse, Aufbewahrung, Löschung und Schutzmaßnahmen klären. Kalenderfreigaben, JSON-Dateien, Garmin und Sicherungskopien einbeziehen. Siehe [DSGVO Art. 5, 6, 9, 13, 25 und 32](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu). Der geprüfte Quellstand enthält keine mitkopierten privaten Tagebuchdateien. Dies ersetzt keine Datenschutzprüfung der Installation.
+- **Name.** Headache ist ein Arbeitsname. Keine abgeschlossene Kollisionsrecherche. Vor einem öffentlichen Markenauftritt ähnliche Kennzeichen für Software und Gesundheitsdienste in Deutschland und der EU sowie die Verfügbarkeit der Nextcloud-App-ID prüfen. [DPMA-Recherchehinweise](https://www.dpma.de/recherchieren/schutzrechte-recherchieren/marken-recherchieren).

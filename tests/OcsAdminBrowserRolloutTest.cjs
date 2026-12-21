@@ -81,5 +81,5 @@ const call=async(a,body)=>vm.runInContext('api('+JSON.stringify(a)+','+JSON.stri
  assert.equal(failure.status,409);
  assert.equal(failure.j.error,'revision_conflict');
  assert.equal(calls.legacy.length,prior);
- console.log('OcsAdminBrowserRolloutTest: 8 single-route + 3 multi-route checks, exact allowlist, default-off and no POST retry passed');
+ console.log('OcsAdminBrowserRolloutTest: 6 single-route + 3 multi-route checks, exact allowlist, default-off and no POST retry passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
