@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Stephan Löffler
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+services:
+  database:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: test-root-only
+      MARIADB_DATABASE: nextcloud
+      MARIADB_USER: nextcloud
+      MARIADB_PASSWORD: test-db-only
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  nextcloud:
+    image: nextcloud:${HEADACHE_NEXTCLOUD_TAG:-35-apache}
+    ports:
+      - "127.0.0.1:18080:80"
+    environment:
+      MYSQL_HOST: database
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: test-db-only
+      NEXTCLOUD_ADMIN_USER: ci-admin
+      NEXTCLOUD_ADMIN_PASSWORD: test-admin-only
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost 127.0.0.1
+    volumes:
+      - ${HEADACHE_APP_SOURCE:-../..}:/var/www/html/custom_apps/headache:ro
+    depends_on:
+      database:
+        condition: service_healthy

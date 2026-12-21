@@ -46,7 +46,7 @@ assert.ok($('#stats').innerHTML.includes('Ausgangsstärke Ø'),'period table lab
 assert.ok($('#stats').innerHTML.includes('Zeitgewichtete Schätzung zwischen tatsächlichen Messpunkten'),'new combined chart explains time-weighting');
 assert.ok($('#stats').innerHTML.includes('id="pdfStrength"'),'PDF print selector remains stable');
 assert.ok(!$('#stats').innerHTML.includes('<h2>Kopfschmerzstärke (Ø Ausgangsstärke, 0–10)</h2>'));
-assert.ok($('#stats').innerHTML.includes('id="medicationOverusePrevention"'));
+assert.ok($('#stats').innerHTML.includes('id="medicationCounts"'));
 
 assert.ok($('#stats').innerHTML.includes('Schmerzstärke im Zeitverlauf'),'new period chart is rendered');
 assert.ok($('#stats').innerHTML.includes('data-pain-group="week"'),'period grouping controls are present');
@@ -240,7 +240,7 @@ F={...F0,range:'custom'};$('#f-from').value='2026-11-15';$('#f-to').value='2026-
 assert.equal(vm.runInContext('calc().B.reduce((n,b)=>n+b.m,0)',sandbox),1,'intake from previous-day zero-pain attack counted once');
 assert.equal(vm.runInContext('calc().B.reduce((n,b)=>n+b.mHistorical,0)',sandbox),0,'legacy dates remain unknown and separate');
 assert.ok($('#stats').innerHTML.includes('Medikamententage (datiert)'));
-assert.ok($('#stats').innerHTML.includes('Medikamenteneinnahmen und MÜK-Prävention'));
+assert.ok($('#stats').innerHTML.includes('Dokumentierte Medikamenteneinnahmen'));
 vm.runInContext("$('#f-from').value='2026-11-14';stats()",sandbox);
 assert.equal(vm.runInContext('calc().B.reduce((n,b)=>n+b.mHistorical,0)',sandbox),1,'historical count shown by reference day separately');
 const recordedAttacks=sandbox.db.attacks.slice();

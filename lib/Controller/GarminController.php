@@ -77,6 +77,11 @@ final class GarminController extends Controller {
     #[NoAdminRequired]
     public function garminStatus(): JSONResponse {
         try {
+            if (!$this->garminAutoImport->allowed($this->currentUid())) {
+                $response = new JSONResponse(['allowed' => false, 'configured' => false]);
+                $response->addHeader('Cache-Control', 'no-store');
+                return $response;
+            }
             $configured = $this->garminKey() !== null;
             // Existing keys from earlier app versions get scheduled on first open.
             if ($configured) $this->jobScheduler->ensureScheduled($this->currentUid());
@@ -87,7 +92,7 @@ final class GarminController extends Controller {
                 && ($lastSuccess === null || strtotime($autoSuccess) > strtotime($lastSuccess))) {
                 $lastSuccess = $autoSuccess;
             }
-            $response = new JSONResponse(['configured' => $configured, 'autoImport' => $auto, 'lastSuccess' => $lastSuccess]);
+            $response = new JSONResponse(['allowed' => true, 'configured' => $configured, 'autoImport' => $auto, 'lastSuccess' => $lastSuccess]);
             $response->addHeader('Cache-Control', 'no-store');
             return $response;
         }
@@ -103,6 +108,9 @@ final class GarminController extends Controller {
             try { $folder->getFile('garmin-personal-key.enc')->delete(); } catch (NotFoundException $e) {}
             $this->jobList->remove(GarminDailyJob::class, ['uid' => $this->currentUid()]);
             return new JSONResponse(['configured' => false]);
+        }
+        if (!$this->garminAutoImport->allowed($this->currentUid())) {
+            return new JSONResponse(['error' => 'Garmin ist für dieses Konto deaktiviert.'], 403);
         }
         $key = trim((string)($input['apiKey'] ?? ''));
         if (strlen($key) < 16 || strlen($key) > 4096 || preg_match('/[\r\n]/', $key)) {
@@ -134,6 +142,9 @@ final class GarminController extends Controller {
     #[NoAdminRequired]
     #[UserRateLimit(limit: 30, period: 600)]
     public function garminImportRange(): JSONResponse {
+        if (!$this->garminAutoImport->allowed($this->currentUid())) {
+            return new JSONResponse(['error' => 'Garmin ist für dieses Konto deaktiviert.'], 403);
+        }
         $input = $this->bodyInput();
         $from = (string)($input['from'] ?? ''); $to = (string)($input['to'] ?? '');
         $first = \DateTimeImmutable::createFromFormat('!Y-m-d', $from);
@@ -169,6 +180,9 @@ final class GarminController extends Controller {
     #[NoAdminRequired]
     #[UserRateLimit(limit: 20, period: 300)]
     public function garminImport(): JSONResponse {
+        if (!$this->garminAutoImport->allowed($this->currentUid())) {
+            return new JSONResponse(['error' => 'Garmin ist für dieses Konto deaktiviert.'], 403);
+        }
         $input = $this->bodyInput();
         $date = (string)($input['date'] ?? '');
         $parsed = \DateTimeImmutable::createFromFormat('!Y-m-d', $date);

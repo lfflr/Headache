@@ -215,6 +215,15 @@ window.addEventListener('kst:session-ready',()=>{
 queueMicrotask(()=>window.KSTSession?window.KSTSession.verify():startWhenReady());
 async function loadGarminStatus(){
  const r=await api('garmin/status');
+ const allowed=r.ok&&r.j.allowed===true;
+ $('#garminKey').disabled=$('#garminConnect').disabled=!allowed;
+ if(r.ok&&!allowed){
+  $('#garminStatus').textContent='Garmin ist für dieses Konto deaktiviert. Die Administration kann ein persönliches Konto freischalten.';
+  $('#garminFetch').disabled=true;
+  $('#garminAutoStatus').textContent='Kein automatischer Abruf.';
+  $('#garminLastSync').textContent='';
+  return;
+ }
  $('#garminStatus').textContent=!r.ok?'Garmin-Status konnte nicht geladen werden.':r.j.configured?'Garmin API-Schlüssel verschlüsselt hinterlegt.':'Noch kein Garmin API-Schlüssel hinterlegt.';
  $('#garminFetch').disabled=!r.ok||!r.j.configured;
  $('#garminLastSync').textContent='Letzte erfolgreiche Synchronisation: '+(r.ok?window.KSTUtils.formatSyncTime(r.j.lastSuccess):'Status nicht verfügbar.');
@@ -1096,7 +1105,7 @@ function stats(){
  h=generalHeader;
  h+=card('Kopfschmerztage und Medikamententage pro '+per,line(lab,[{c:'var(--c1)',v:B.map(b=>b.h)},{c:'var(--c2)',v:B.map(b=>b.m)},{c:'#999',label:'Historische Medikamententage',v:B.map(b=>b.mHistorical||null)},{c:'#c58b25',v:B.map(b=>b.mLegacy)},{c:'#d6a000',v:B.map(b=>b.zeroDays||null)}])+lg([['var(--c1)','Kopfschmerztage'],['var(--c2)','Medikamententage (datiert, alle Gruppen)'],['#999','Historische Medikamententage'],['#c58b25','Historische Monatswerte (gesamter Monat)'],['#d6a000','Diffus (Stärke 0 ohne Medikation)']])+'<p class="mu">Eine Attacke mit dokumentierter Einnahme zählt auch bei Stärke 0 als Kopfschmerztag. Die historische Reihe zeigt RUNALYZE-Einnahmen am dokumentierten Einnahmetag und undatierte Einnahmen am zugehörigen Attackentag. Importierte Monatssummen bilden eine eigene Reihe. Die Reihen können sich überschneiden und dürfen nicht addiert werden. Filter beziehen sich auf die zugehörige Attacke, Tagesfaktoren auf den Einnahmetag.</p>');
  h+=fold('Prophylaxe und Dauermedikation',()=>window.KSTDailyMedication.history(db.days,C.from,C.to)+(window.KSTMedicationPlans?'<h3>Plan- und Dosierungsänderungen</h3><div class="wrap"><table><tbody>'+window.KSTMedicationPlans.history(Object.fromEntries(Object.entries(db.days).filter(([date])=>date<=C.to)))+'</tbody></table></div>':''),'dailyMedicationHistory');
- h+=fold('Medikamenteneinnahmen und MÜK-Prävention',()=>window.KSTMedication.render(window.KSTMedication.collect(C.clinicalAttacks),C.from,C.to,esc,{legacy:db.legacy||[],defer}),'medicationOverusePrevention');
+ h+=fold('Dokumentierte Medikamenteneinnahmen',()=>window.KSTMedication.render(window.KSTMedication.collect(C.clinicalAttacks),C.from,C.to,esc,{legacy:db.legacy||[],defer}),'medicationCounts');
  h+=card('Kopfschmerzdauer (Ø Stunden pro Attacke)',line(lab,[{c:'var(--c2)',v:B.map(b=>b.hrs.length?av(b.hrs,x=>x):null)}])+'<p class="mu">Beim historischen RUNALYZE-Import gesetzte Dauern bleiben ausgeblendet.</p>');
  h+=window.KSTPainPeriodView.render(analysisAttacks,C.from,C.to,painGroupChoice,F.range,{line,nf,fd,card});
  // Aggregated pain progression removed; individual attack curves remain available.

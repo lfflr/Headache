@@ -23,6 +23,7 @@ final class GarminAutoImportService {
         private GarminClient $garminClient,
         private NormalizedStore $normalizedStore,
         private LoggerInterface $logger,
+        private \OCP\IConfig $config,
     ) {}
 
     private function folder(string $uid) {
@@ -48,7 +49,13 @@ final class GarminAutoImportService {
     }
 
     /** Never return API keys, JWTs, headers or Garmin response bodies in status. */
+    /** An administrator can opt in one personal account. Empty means offline. */
+    public function allowed(string $uid): bool {
+        return $uid !== '' && $this->config->getAppValue(self::APP_ID, 'garmin_personal_uid', '') === $uid;
+    }
+
     public function importForUser(string $uid): void {
+        if (!$this->allowed($uid)) return;
         $started = gmdate('c');
         try {
             $cipher = $this->folder($uid)->getFile('garmin-personal-key.enc')->getContent();
