@@ -216,6 +216,7 @@ queueMicrotask(()=>window.KSTSession?window.KSTSession.verify():startWhenReady()
 async function loadGarminStatus(){
  const r=await api('garmin/status');
  const allowed=r.ok&&r.j.allowed===true;
+ $('#garminHistoryFetch').disabled=!allowed||!r.j.configured;
  $('#garminKey').disabled=$('#garminConnect').disabled=!allowed;
  if(r.ok&&!allowed){
   $('#garminStatus').textContent='Garmin ist für dieses Konto deaktiviert. Die Administration kann ein persönliches Konto freischalten.';

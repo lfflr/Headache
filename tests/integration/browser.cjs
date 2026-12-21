@@ -70,7 +70,10 @@ const fs = require('node:fs/promises');
     await target.locator('[data-t="e"]').click();
     target.on('dialog',dialog=>dialog.accept());
     await target.locator('#restoreAllFile').setInputFiles({name:'diary.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});
-    await target.locator('#restoreAllStatus').filter({hasText:'Import abgeschlossen'}).waitFor();
+    await target.locator('#restoreAllStatus').filter({hasText:'Import abgeschlossen'}).waitFor().catch(async err=>{
+      console.error(await target.locator('#restoreAllStatus').textContent());
+      throw err;
+    });
     assert.deepEqual(errors,[]);
     console.log('Both layouts, five tabs, export and restore passed');
   } finally {await browser.close()}

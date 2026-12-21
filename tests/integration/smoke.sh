@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Stephan Löffler
 # SPDX-License-Identifier: AGPL-3.0-or-later
 set -euo pipefail
+trap 'echo "Integration failed at line $LINENO"' ERR
 dc=(docker compose -f tests/integration/compose.yml)
 occ(){ "${dc[@]}" exec -T -u www-data nextcloud php occ "$@"; }
 base=http://127.0.0.1:18080
@@ -13,10 +14,10 @@ post(){ curl -fsS -u "$admin" -H 'Content-Type: application/json' -H 'OCS-APIREQ
 occ app:disable firstrunwizard
 "${dc[@]}" exec -T -u www-data -e OC_PASS=test-second-only nextcloud php occ user:add --password-from-env ci-second
 curl -fsS -u "$second" "$api/load" | jq -e '(.days|length)==0 and (.attacks|length)==0'
-curl -fsS -u "$admin" "$api/garmin/status" | jq -e '.allowed==false'
+curl -fsS -u "$admin" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e '.allowed==false'
 occ config:app:set headache garmin_personal_uid --value=ci-admin
-curl -fsS -u "$admin" "$api/garmin/status" | jq -e '.allowed==true'
-curl -fsS -u "$second" "$api/garmin/status" | jq -e '.allowed==false'
+curl -fsS -u "$admin" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e '.allowed==true'
+curl -fsS -u "$second" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e '.allowed==false'
 occ config:app:delete headache garmin_personal_uid
 rev=$(curl -fsS -u "$admin" "$api/load" | jq -r '._revision')
 today=$(TZ=Europe/Berlin date +%F)

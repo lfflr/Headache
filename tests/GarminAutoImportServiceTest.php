@@ -10,6 +10,7 @@ namespace OCP\Files {
 }
 namespace OCP {
     interface IDBConnection {}
+    interface IConfig {}
 }
 namespace OCP\Security {
     interface ICrypto { public function decrypt(string $cipher, string $password = ''): string; }
@@ -94,8 +95,22 @@ namespace {
     $db=new class implements \OCP\IDBConnection {};
     $client=new \OCA\Headache\Service\GarminClient();
     $store=new \OCA\Headache\Service\NormalizedStore();
-    $service=new \OCA\Headache\Service\GarminAutoImportService($appdata,$db,$crypto,$client,$store,$logger);
+    $config = new class implements \OCP\IConfig {
+        public string $uid = '';
+        public function getAppValue(string $app, string $key, string $default): string {
+            if ($app !== 'headache' || $key !== 'garmin_personal_uid' || $default !== '') {
+                throw new \RuntimeException('Unexpected Garmin policy');
+            }
+            return $this->uid;
+        }
+    };
+    $service=new \OCA\Headache\Service\GarminAutoImportService($appdata,$db,$crypto,$client,$store,$logger,$config);
 
+    $service->importForUser('ci-user');
+    if ($service->allowed('ci-user') || $service->status('ci-user') !== []) throw new \RuntimeException('Expected offline default');
+    $config->uid='ci-user';
+    $service->importForUser('other');
+    if ($service->allowed('other') || $service->status('other') !== []) throw new \RuntimeException('Wrong account');
     $service->importForUser('ci-user');
     $status=$service->status('ci-user');
     $date=(new \DateTimeImmutable('today',new \DateTimeZone('Europe/Berlin')))->format('Y-m-d');
