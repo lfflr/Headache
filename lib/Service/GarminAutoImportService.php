@@ -48,12 +48,12 @@ final class GarminAutoImportService {
         return GarminResponseParser::rows($response);
     }
 
-    /** Never return API keys, JWTs, headers or Garmin response bodies in status. */
     /** An administrator can opt in one personal account. Empty means offline. */
     public function allowed(string $uid): bool {
         return $uid !== '' && $this->config->getAppValue(self::APP_ID, 'garmin_personal_uid', '') === $uid;
     }
 
+    /** Never return API keys, JWTs, headers or Garmin response bodies in status. */
     public function importForUser(string $uid): void {
         if (!$this->allowed($uid)) return;
         $started = gmdate('c');

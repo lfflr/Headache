@@ -25,7 +25,9 @@ function contains(string $haystack, string $needle, string $label): void {
 contains($ics, 'BEGIN:VEVENT', 'event');
 contains($ics, 'DTSTART;TZID=Europe/Berlin:20261108T093000', 'start');
 contains($ics, 'DTEND;TZID=Europe/Berlin:20261108T110000', 'duration');
-contains($ics, 'Medikamente: Ibuprofen', 'summary');
+contains($ics, "SUMMARY:Tagebucheintrag\r\n", 'neutral title');
+contains($ics, 'CLASS:PRIVATE', 'privacy');
+contains(str_replace("\r\n ", '', $ics), 'Medikamente: Ibuprofen', 'description');
 if (str_contains($ics, 'Privater Tageskommentar')) throw new RuntimeException('Day notes leaked into calendar');
 
 $historical = $entry;
@@ -48,6 +50,6 @@ if (substr_count($unsafeIcs, "BEGIN:VEVENT\r\n") !== 1
     || str_contains($unsafeIcs, "\r\nUID:forged@attacker")) {
     throw new RuntimeException('ICS user text injected a forged calendar field or event');
 }
-contains($unsafeIcs, 'Aspirin\\, extra\\; strong', 'escaped medication text');
+contains(str_replace("\r\n ", '', $unsafeIcs), 'Aspirin\\, extra\\; strong', 'escaped medication text');
 contains($unsafeIcs, 'BEGIN:VEVENT', 'escaped note retained as text');
 echo "CalendarIcsService: injection, escaping and deterministic UID checks passed\n";

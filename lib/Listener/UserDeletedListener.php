@@ -49,6 +49,9 @@ final class UserDeletedListener implements IEventListener {
 
         $this->jobList->remove(GarminDailyJob::class, ['uid' => $uid]);
         $this->config->deleteUserValue($uid, UserAppDataService::APP_ID, 'emotion_tab');
+        if ($this->config->getAppValue(UserAppDataService::APP_ID, 'garmin_personal_uid', '') === $uid) {
+            $this->config->deleteAppValue(UserAppDataService::APP_ID, 'garmin_personal_uid');
+        }
         $this->appData->deleteForUser($uid);
     }
 }

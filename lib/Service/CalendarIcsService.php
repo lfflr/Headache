@@ -44,15 +44,13 @@ final class CalendarIcsService {
                 'Medikamente: '.implode(', ', array_map(static fn($m) => ($m['n'] ?? '').' ('.($m['c'] ?? 1).'x)', $attack['meds'] ?? [])),
                 'Auftreten: '.implode(', ', $attack['onset'] ?? []),
                 'Anmerkung: '.($attack['onsetNote'] ?? '')]);
-            $medNames = implode(', ', array_map(static fn($m) => trim((string)($m['n'] ?? '')), $attack['meds'] ?? []));
-            $summary = 'Kopfschmerzattacke'.(isset($attack['pain']) ? ' – Stärke '.$attack['pain'] : '');
-            if ($medNames !== '') $summary .= ' | Medikamente: '.$medNames;
             array_push($lines, 'BEGIN:VEVENT',
                 'UID:headache-attack-'.hash('sha256', $owner.'|'.$start.'|'.$id).'@nextcloud',
                 'DTSTAMP:'.$stamp,
                 'DTSTART;TZID=Europe/Berlin:'.$dt->format('Ymd\THis'),
                 'DTEND;TZID=Europe/Berlin:'.$dt->modify('+'.$minutes.' minutes')->format('Ymd\THis'),
-                'SUMMARY:'.self::escape($summary),
+                'CLASS:PRIVATE',
+                'SUMMARY:Tagebucheintrag',
                 'DESCRIPTION:'.self::escape(implode("\n", $notes)), 'END:VEVENT');
         }
         $lines[] = 'END:VCALENDAR';

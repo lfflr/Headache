@@ -73,6 +73,13 @@ namespace {
     }
     final class FakeConfig implements \OCP\IConfig {
         public array $removed = [];
+        public string $allowed = 'person-one';
+        public function getAppValue(string $app, string $key, string $default): string {
+            return $app === 'headache' && $key === 'garmin_personal_uid' ? $this->allowed : $default;
+        }
+        public function deleteAppValue(string $app, string $key): void {
+            if ($app === 'headache' && $key === 'garmin_personal_uid') $this->allowed = '';
+        }
         public function deleteUserValue(string $userId, string $appName, string $key): void {
             $this->removed[] = [$userId, $appName, $key];
         }
@@ -122,14 +129,15 @@ namespace {
     foreach ($db->deleted as [$table, $uid]) {
         if ($uid !== 'person-one') throw new \LogicException('Unsafe cross-user deletion');
     }
-    if (count($jobs->removed) !== 1 || $jobs->removed[0][1] !== ['uid' => 'person-one']
+    if ($config->allowed !== '' || count($jobs->removed) !== 1 || $jobs->removed[0][1] !== ['uid' => 'person-one']
         || $config->removed !== [['person-one', 'headache', 'emotion_tab']]
         || $factory->root->folders !== []) throw new \LogicException('User cleanup incomplete');
 
     $freshDb = new FakeDb(); $freshDb->legacyExists = false;
-    $freshListener = new \OCA\Headache\Listener\UserDeletedListener($freshDb, $appdata, new FakeConfig(), new FakeJobs());
+    $otherConfig = new FakeConfig(); $otherConfig->allowed = 'person-two';
+    $freshListener = new \OCA\Headache\Listener\UserDeletedListener($freshDb, $appdata, $otherConfig, new FakeJobs());
     $freshListener->handle($event);
-    if (!$freshDb->committed || count($freshDb->deleted) !== 6
+    if ($otherConfig->allowed !== 'person-two' || !$freshDb->committed || count($freshDb->deleted) !== 6
         || in_array('hda_journal', array_column($freshDb->deleted, 0), true)) {
         throw new \LogicException('Fresh-schema user cleanup failed');
     }

@@ -15,10 +15,16 @@ occ app:disable firstrunwizard
 "${dc[@]}" exec -T -u www-data -e OC_PASS=test-second-only nextcloud php occ user:add --password-from-env ci-second
 curl -fsS -u "$second" "$api/load" | jq -e '(.days|length)==0 and (.attacks|length)==0'
 curl -fsS -u "$admin" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e '.allowed==false'
-occ config:app:set headache garmin_personal_uid --value=ci-admin
-curl -fsS -u "$admin" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e '.allowed==true'
+occ config:app:set headache garmin_personal_uid --value=ci-admin --type=string
+test "$(occ config:app:get headache garmin_personal_uid)" = ci-admin
+# The CLI and Apache have separate local app configuration caches.
+"${dc[@]}" restart nextcloud
+curl -fsS --retry 12 --retry-all-errors --retry-delay 2 "$base/status.php" >/dev/null
+curl -fsS -u "$admin" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e 'if .allowed==true then true else error(tostring) end'
 curl -fsS -u "$second" -H "OCS-APIREQUEST: true" "$api/garmin/status" | jq -e '.allowed==false'
 occ config:app:delete headache garmin_personal_uid
+"${dc[@]}" restart nextcloud
+curl -fsS --retry 12 --retry-all-errors --retry-delay 2 "$base/status.php" >/dev/null
 rev=$(curl -fsS -u "$admin" "$api/load" | jq -r '._revision')
 today=$(TZ=Europe/Berlin date +%F)
 body=$(printf '{"section":"attacks","id":"ci-sync-attack","_revision":%s,"value":{"start":"%sT11:15","hours":1,"pain":6,"orte":[],"sym":[],"meds":[],"onset":[]}}' "$rev" "$today")
