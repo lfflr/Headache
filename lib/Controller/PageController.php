@@ -106,6 +106,7 @@ class PageController extends Controller {
         Util::addScript($this->appName, 'calendar-renderers');
         Util::addScript($this->appName, 'analysis-details');
         Util::addScript($this->appName, 'pwa-install');
+        Util::addScript($this->appName, 'calendar-dav');
         Util::addScript($this->appName, 'main');
         Util::addScript($this->appName, 'emotion');
         $response = new TemplateResponse($this->appName, 'main', [

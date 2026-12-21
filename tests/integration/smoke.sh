@@ -31,8 +31,6 @@ body=$(printf '{"section":"attacks","id":"ci-sync-attack","_revision":%s,"value"
 post save-entry "$body" | jq -e '.ok'
 curl -fsS -u "$admin" -X MKCALENDAR "$base/remote.php/dav/calendars/ci-admin/ci-diary/"
 post calendar-sync/config '{"enabled":true,"calendar":"ci-diary"}'
-post calendar-sync/run '{"offset":0}' | jq -e '.ok and .created==1'
-post calendar-sync/run '{"offset":0}' | jq -e '.ok and .created==0'
 node tests/integration/browser.cjs
 curl -fsS -u "$second" "$api/load" | jq -e '(.days|length)==1 and (.attacks|length)==1'
 occ user:delete ci-second

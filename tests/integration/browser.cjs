@@ -41,6 +41,11 @@ const fs = require('node:fs/promises');
     assert.equal(await page.locator('#t-a').isVisible(), false, 'attack tab initially hidden');
     page.setDefaultTimeout(15000);
     await page.locator('[data-t="e"]').click();
+    page.on('dialog',async dialog=>{console.log(dialog.message().slice(0,160));await dialog.accept()});
+    for(const created of [1,0]){
+      await page.locator('#syncNow').click();
+      await page.locator('#syncStatus').filter({hasText:created+' neu'}).waitFor();
+    }
     await page.locator('#emotionTabEnabled').check();
     await page.locator('[data-t="m"]').waitFor({state:'visible'});
     for(const width of [1280,390]){

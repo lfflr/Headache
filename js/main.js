@@ -1557,7 +1557,7 @@ if(printButton){
 }
 
 
-// Direct Nextcloud CalDAV sync (opt-in). Batches avoid PHP timeout for full DMKG history.
+// Direct Nextcloud CalDAV sync (opt-in). Use public DAV with conditional writes.
 let syncEnabled=false,syncBusy=false,syncAgain=false;
 let syncStatusRequest=null;
 function loadCalendarSync(){
@@ -1594,18 +1594,15 @@ async function syncAll(manual){
  syncBusy=true;
  const epoch=window.KSTSession?.epoch;
  try{
-  let offset=0,created=0,updated=0,removed=0,total=0,generation=null;
-  // A complete sync must finish before a fresh sync is started.
-  for(let page=0;page<200;page++){
-   const r=await api('calendar-sync/run',{offset,generation});
-   if(!sessionCurrent(epoch))return;
-   if(!r.ok||!r.j?.ok){throw new Error(r.j?.error||'HTTP '+r.status)}
-   const j=r.j;created+=j.created||0;updated+=j.updated||0;removed+=j.deleted||0;
-   total=j.total||0;offset=j.offset||0;generation=j.generation||generation;
-   $('#syncStatus').textContent='Kalendersynchronisierung: '+offset+' / '+total+' verarbeitet …';
-   if(j.done)break;
-   if(page===199)throw new Error('Zu viele Datensätze');
-  }
+  const plan=await api('calendar-sync/run',{plan:true});
+  if(!sessionCurrent(epoch))return;
+  if(!plan.ok||!plan.j?.generation)throw Error(plan.j?.error||'Kalenderplan nicht verfügbar');
+  const {created,updated,removed,total}=await window.HeadacheDav.sync(plan.j,
+   ()=>sessionCurrent(epoch)&&syncEnabled,
+   (done,count)=>{$('#syncStatus').textContent='Kalendersynchronisierung: '+done+' / '+count+' verarbeitet …'});
+  if(!sessionCurrent(epoch))return;
+  const ack=await api('calendar-sync/run',{ack:plan.j.generation});
+  if(!ack.ok||!ack.j?.ok)throw Error(ack.j?.error||'Kalenderstand nicht bestätigt');
   $('#syncStatus').textContent='Kalender aktuell: '+total+' Einträge geprüft · '+created+' neu · '+updated+' geändert · '+removed+' entfernt.';
   if(manual)toast('Kalendersynchronisierung abgeschlossen ✓');
  }catch(e){$('#syncStatus').textContent='Kalenderfehler: '+e.message; if(manual)alert('Synchronisierung nicht abgeschlossen: '+e.message)}
